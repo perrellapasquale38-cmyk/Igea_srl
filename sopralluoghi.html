@@ -1,0 +1,1068 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGEA S.r.l. - Sopralluoghi</title>
+
+<style>
+:root {
+  --blu:#174a72;
+  --azzurro:#236b9c;
+  --sfondo:#f3f6f8;
+  --bordo:#d8e0e6;
+  --testo:#20303c;
+  --rosso:#a83232;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--sfondo);
+  color:var(--testo);
+  font:15px/1.45 Arial,sans-serif;
+}
+header {
+  background:var(--blu);
+  color:white;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+header img {
+  max-width:95px;
+  max-height:65px;
+  object-fit:contain;
+  background:white;
+  border-radius:6px;
+  padding:4px;
+}
+header h1 { font-size:22px; margin:0; }
+header p {
+  margin:3px 0 0;
+  font-size:12px;
+  letter-spacing:1px;
+}
+main {
+  max-width:1100px;
+  margin:20px auto;
+  padding:0 14px;
+}
+.tabs {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+button,.btn {
+  border:0;
+  border-radius:7px;
+  padding:10px 14px;
+  background:var(--azzurro);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+button.secondary { background:#e5edf2; color:var(--blu); }
+button.danger { background:var(--rosso); }
+.panel {
+  background:white;
+  border:1px solid var(--bordo);
+  border-radius:10px;
+  padding:18px;
+  margin-bottom:15px;
+}
+h2 { font-size:19px; color:var(--blu); margin:0 0 14px; }
+h3 { font-size:16px; margin:18px 0 8px; color:var(--blu); }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+label {
+  display:block;
+  font-weight:600;
+  font-size:13px;
+  margin-bottom:5px;
+}
+input,select,textarea {
+  width:100%;
+  padding:10px;
+  border:1px solid #bdcbd5;
+  border-radius:6px;
+  font:inherit;
+  background:white;
+}
+textarea { min-height:75px; resize:vertical; }
+.wide { grid-column:1/-1; }
+.muted { color:#637582; font-size:12px; }
+.checks {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.check {
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:9px;
+  border:1px solid var(--bordo);
+  border-radius:7px;
+}
+.check input { width:auto; margin-top:3px; }
+.check label { font-weight:400; margin:0; }
+.item {
+  border:1px solid var(--bordo);
+  border-radius:8px;
+  padding:12px;
+  margin:10px 0;
+}
+.itemhead {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:center;
+}
+.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  gap:10px;
+}
+.photo {
+  border:1px solid var(--bordo);
+  padding:8px;
+  border-radius:8px;
+}
+.photo img {
+  width:100%;
+  height:110px;
+  object-fit:cover;
+  border-radius:5px;
+}
+canvas {
+  border:1px solid #9aabb7;
+  border-radius:6px;
+  width:100%;
+  height:150px;
+  touch-action:none;
+  background:#fff;
+}
+.report-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid var(--bordo);
+  padding:10px 0;
+}
+.hidden { display:none!important; }
+.actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.status {
+  padding:9px;
+  background:#eef5f8;
+  border-radius:6px;
+  margin-top:10px;
+}
+@media(max-width:650px) {
+  .grid,.checks { grid-template-columns:1fr; }
+  .panel { padding:13px; }
+  .report-row {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+@media print {
+  body { background:white; font-size:11pt; }
+  header {
+    background:white;
+    color:#111;
+    padding:0 0 12px;
+    border-bottom:2px solid var(--blu);
+  }
+  main { max-width:none; margin:0; padding:0; }
+  .tabs,.no-print,button { display:none!important; }
+  .panel {
+    border:0;
+    padding:8px 0;
+    margin:0;
+    break-inside:avoid;
+  }
+  .photo-grid { grid-template-columns:repeat(3,1fr); }
+  .photo img { height:130px; }
+  h2,h3 { color:#111; }
+  .report-row { display:none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img id="brandLogo" class="hidden" alt="Logo IGEA">
+  <div>
+    <h1>IGEA S.r.l. – Sopralluoghi</h1>
+    <p>LA PREVENZIONE PRIMA DI TUTTO</p>
+  </div>
+</header>
+
+<main>
+
+<nav class="tabs no-print">
+  <button onclick="tab('new')">Nuovo sopralluogo</button>
+  <button class="secondary" onclick="tab('archive')">Archivio rapporti</button>
+  <button class="secondary" onclick="tab('clients')">Clienti</button>
+  <button class="secondary" onclick="tab('settings')">Impostazioni / backup</button>
+</nav>
+
+<!-- NUOVO SOPRALLUOGO -->
+<section id="new">
+<div class="panel">
+
+<h2 id="formTitle">Nuovo rapporto di sopralluogo</h2>
+
+<div class="grid">
+  <div>
+    <label>Numero rapporto</label>
+    <input id="number" readonly>
+  </div>
+
+  <div>
+    <label>Data sopralluogo</label>
+    <input id="date" type="date">
+  </div>
+
+  <div>
+    <label>Cliente</label>
+    <select id="clientSelect">
+      <option value="">Seleziona cliente</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Luogo / sede</label>
+    <input id="site" placeholder="Indirizzo o reparto">
+  </div>
+
+  <div>
+    <label>Tecnico incaricato</label>
+    <input id="technician">
+  </div>
+
+  <div>
+    <label>Referente cliente</label>
+    <input id="contact">
+  </div>
+
+  <div class="wide">
+    <label>Oggetto / attività osservata</label>
+    <input id="subject">
+  </div>
+</div>
+
+<h3>Checklist sicurezza</h3>
+<div id="checks" class="checks"></div>
+
+<div class="grid" style="margin-top:12px">
+  <div class="wide">
+    <label>Osservazioni generali</label>
+    <textarea id="observations"></textarea>
+  </div>
+
+  <div class="wide">
+    <label>Azioni / raccomandazioni</label>
+    <textarea id="actionsText"></textarea>
+  </div>
+</div>
+
+<h3>Non conformità rilevate</h3>
+<div id="ncList"></div>
+
+<button class="secondary no-print" onclick="addNC()">
+  + Aggiungi non conformità
+</button>
+
+<h3>Documentazione fotografica</h3>
+
+<div class="no-print">
+  <label>Aggiungi una o più fotografie</label>
+  <input id="photosInput" type="file" accept="image/*" multiple>
+  <p class="muted">
+    Le immagini vengono ridimensionate per ridurre lo spazio occupato.
+    Puoi inserire una nota per ogni fotografia.
+  </p>
+</div>
+
+<div id="photos" class="photo-grid"></div>
+
+<h3>Firme</h3>
+
+<div class="grid">
+  <div>
+    <label>Firma tecnico</label>
+    <canvas id="sigTech" width="900" height="260"></canvas>
+    <button class="secondary no-print" onclick="clearSig('sigTech')">
+      Cancella firma
+    </button>
+  </div>
+
+  <div>
+    <label>Firma referente cliente</label>
+    <canvas id="sigClient" width="900" height="260"></canvas>
+    <button class="secondary no-print" onclick="clearSig('sigClient')">
+      Cancella firma
+    </button>
+  </div>
+</div>
+
+<p class="muted">
+  Le firme attestano la presa visione del rapporto, salvo diverso accordo tra le parti.
+</p>
+
+<div class="actions no-print">
+  <button onclick="saveReport()">Salva rapporto</button>
+  <button class="secondary" onclick="newReport()">Nuovo / Annulla modifiche</button>
+  <button class="secondary" onclick="window.print()">Stampa / Esporta PDF</button>
+</div>
+
+<div id="saveStatus" class="status hidden"></div>
+
+</div>
+</section>
+
+<!-- ARCHIVIO -->
+<section id="archive" class="hidden">
+<div class="panel">
+  <h2>Archivio rapporti</h2>
+  <input id="searchReports"
+         placeholder="Cerca per numero, cliente o data"
+         oninput="renderArchive()">
+  <div id="reportsList"></div>
+</div>
+</section>
+
+<!-- CLIENTI -->
+<section id="clients" class="hidden">
+<div class="panel">
+  <h2>Anagrafica clienti</h2>
+
+  <div class="grid">
+    <div>
+      <label>Ragione sociale</label>
+      <input id="clName">
+    </div>
+
+    <div>
+      <label>Partita IVA / codice fiscale</label>
+      <input id="clVat">
+    </div>
+
+    <div>
+      <label>Indirizzo</label>
+      <input id="clAddress">
+    </div>
+
+    <div>
+      <label>Referente / telefono / email</label>
+      <input id="clContact">
+    </div>
+  </div>
+
+  <div class="actions">
+    <button onclick="saveClient()">Salva cliente</button>
+  </div>
+
+  <div id="clientsList"></div>
+</div>
+</section>
+
+<!-- IMPOSTAZIONI -->
+<section id="settings" class="hidden">
+<div class="panel">
+  <h2>Impostazioni e sicurezza dei dati</h2>
+
+  <label>Carica il logo IGEA</label>
+  <input id="logoInput" type="file" accept="image/*">
+
+  <p class="muted">
+    I dati sono conservati nel browser e sul dispositivo utilizzato.
+    Esporta periodicamente un backup e conservalo in un luogo sicuro.
+  </p>
+
+  <div class="actions">
+    <button onclick="backup()">Esporta backup JSON</button>
+
+    <label class="btn">
+      Ripristina backup
+      <input id="restoreInput" type="file"
+             accept="application/json" hidden>
+    </label>
+  </div>
+
+  <div id="settingsStatus" class="status hidden"></div>
+</div>
+</section>
+
+</main>
+
+<script>
+const DB='igea_sopralluoghi_v2';
+const STORE='data';
+
+let db;
+let clients=[];
+let reports=[];
+let currentId=null;
+let photos=[];
+
+const checklist=[
+'Ordine e pulizia dei luoghi',
+'Viabilità e vie di esodo',
+'Segnaletica di sicurezza',
+'Dispositivi di protezione individuale',
+'Macchine e attrezzature',
+'Impianti elettrici',
+'Protezione contro incendio',
+'Primo soccorso ed emergenze',
+'Lavori in quota e scale',
+'Sostanze e agenti pericolosi',
+'Formazione e informazione',
+'Documentazione e procedure'
+];
+
+const $=id=>document.getElementById(id);
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    let request=indexedDB.open(DB,1);
+
+    request.onupgradeneeded=()=>{
+      request.result.createObjectStore(STORE);
+    };
+
+    request.onsuccess=()=>{
+      db=request.result;
+      resolve();
+    };
+
+    request.onerror=()=>reject(request.error);
+  });
+}
+
+function get(key){
+  return new Promise((resolve,reject)=>{
+    let request=db.transaction(STORE)
+      .objectStore(STORE).get(key);
+
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+
+function put(key,value){
+  return new Promise((resolve,reject)=>{
+    let tx=db.transaction(STORE,'readwrite');
+    tx.objectStore(STORE).put(value,key);
+    tx.oncomplete=resolve;
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+
+function tab(name){
+  ['new','archive','clients','settings'].forEach(x=>{
+    $(x).classList.toggle('hidden',x!==name);
+  });
+
+  if(name==='archive') renderArchive();
+  if(name==='clients') renderClients();
+}
+
+function dateISO(){
+  const d=new Date();
+  const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);
+  return local.toISOString().slice(0,10);
+}
+
+function nextNumber(){
+  let year=new Date().getFullYear();
+
+  let numbers=reports
+    .filter(r=>(r.number||'').startsWith('IGEA-'+year+'-'))
+    .map(r=>parseInt(r.number.split('-').pop(),10))
+    .filter(Number.isFinite);
+
+  let n=numbers.length?Math.max(...numbers)+1:1;
+
+  return `IGEA-${year}-${String(n).padStart(4,'0')}`;
+}
+
+function initChecks(){
+  $('checks').innerHTML=checklist.map((name,i)=>`
+    <div class="check">
+      <input type="checkbox" id="ck${i}">
+      <label for="ck${i}">${name}</label>
+    </div>
+  `).join('');
+}
+
+function readChecks(){
+  return checklist.map((name,i)=>({
+    name,
+    ok:$('ck'+i).checked
+  }));
+}
+
+function writeChecks(arr=[]){
+  checklist.forEach((_,i)=>{
+    $('ck'+i).checked=!!arr[i]?.ok;
+  });
+}
+
+function addNC(data={}){
+  let d=document.createElement('div');
+  d.className='item nc';
+
+  d.innerHTML=`
+    <div class="itemhead">
+      <strong>Non conformità</strong>
+      <button class="danger no-print" type="button">Rimuovi</button>
+    </div>
+
+    <div class="grid">
+      <div class="wide">
+        <label>Descrizione</label>
+        <textarea class="n-desc"></textarea>
+      </div>
+
+      <div>
+        <label>Gravità</label>
+        <select class="n-level">
+          <option>Bassa</option>
+          <option>Media</option>
+          <option>Alta</option>
+          <option>Critica</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Responsabile dell'azione</label>
+        <input class="n-owner">
+      </div>
+
+      <div>
+        <label>Data prevista di risoluzione</label>
+        <input class="n-date" type="date">
+      </div>
+
+      <div>
+        <label>Stato</label>
+        <select class="n-status">
+          <option>Aperta</option>
+          <option>In corso</option>
+          <option>Chiusa</option>
+        </select>
+      </div>
+    </div>
+  `;
+
+  d.querySelector('button').onclick=()=>d.remove();
+
+  d.querySelector('.n-desc').value=data.description||'';
+  d.querySelector('.n-level').value=data.level||'Media';
+  d.querySelector('.n-owner').value=data.owner||'';
+  d.querySelector('.n-date').value=data.due||'';
+  d.querySelector('.n-status').value=data.status||'Aperta';
+
+  $('ncList').append(d);
+}
+
+function readNC(){
+  return [...document.querySelectorAll('.nc')].map(d=>({
+    description:d.querySelector('.n-desc').value,
+    level:d.querySelector('.n-level').value,
+    owner:d.querySelector('.n-owner').value,
+    due:d.querySelector('.n-date').value,
+    status:d.querySelector('.n-status').value
+  }));
+}
+
+/* FIRME */
+
+function bindCanvas(id){
+  let c=$(id);
+  let ctx=c.getContext('2d');
+  let down=false;
+
+  ctx.strokeStyle='#152b3a';
+  ctx.lineWidth=4;
+  ctx.lineCap='round';
+
+  function pos(e){
+    let r=c.getBoundingClientRect();
+
+    return {
+      x:(e.clientX-r.left)*c.width/r.width,
+      y:(e.clientY-r.top)*c.height/r.height
+    };
+  }
+
+  c.addEventListener('pointerdown',e=>{
+    down=true;
+    c.setPointerCapture(e.pointerId);
+    let p=pos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x,p.y);
+  });
+
+  c.addEventListener('pointermove',e=>{
+    if(!down)return;
+    let p=pos(e);
+    ctx.lineTo(p.x,p.y);
+    ctx.stroke();
+  });
+
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>{
+    c.addEventListener(ev,()=>down=false);
+  });
+}
+
+function clearSig(id){
+  let c=$(id);
+  c.getContext('2d').clearRect(0,0,c.width,c.height);
+}
+
+function sigData(id){
+  return $(id).toDataURL('image/png');
+}
+
+function setSig(id,data){
+  clearSig(id);
+
+  if(data){
+    let im=new Image();
+
+    im.onload=()=>{
+      $(id).getContext('2d')
+        .drawImage(im,0,0,$(id).width,$(id).height);
+    };
+
+    im.src=data;
+  }
+}
+
+/* FOTOGRAFIE */
+
+function renderPhotos(){
+  $('photos').innerHTML='';
+
+  photos.forEach((p,i)=>{
+    let d=document.createElement('div');
+    d.className='photo';
+
+    let im=document.createElement('img');
+    im.src=p.data;
+
+    let label=document.createElement('label');
+    label.textContent='Nota fotografia';
+
+    let ta=document.createElement('textarea');
+    ta.value=p.note||'';
+    ta.oninput=()=>p.note=ta.value;
+
+    let del=document.createElement('button');
+    del.className='danger no-print';
+    del.textContent='Rimuovi';
+
+    del.onclick=()=>{
+      photos.splice(i,1);
+      renderPhotos();
+    };
+
+    d.append(im,label,ta,del);
+    $('photos').append(d);
+  });
+}
+
+$('photosInput').addEventListener('change',async e=>{
+  for(let f of e.target.files){
+    if(!f.type.startsWith('image/'))continue;
+
+    let url=await new Promise(resolve=>{
+      let fr=new FileReader();
+      fr.onload=()=>resolve(fr.result);
+      fr.readAsDataURL(f);
+    });
+
+    let im=new Image();
+
+    await new Promise(resolve=>{
+      im.onload=resolve;
+      im.src=url;
+    });
+
+    let scale=Math.min(1,1400/im.width,1400/im.height);
+
+    let c=document.createElement('canvas');
+    c.width=Math.round(im.width*scale);
+    c.height=Math.round(im.height*scale);
+
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+
+    photos.push({
+      data:c.toDataURL('image/jpeg',.78),
+      note:''
+    });
+  }
+
+  renderPhotos();
+  e.target.value='';
+});
+
+/* RAPPORTI */
+
+function newReport(){
+  currentId=null;
+
+  $('formTitle').textContent='Nuovo rapporto di sopralluogo';
+  $('number').value=nextNumber();
+  $('date').value=dateISO();
+
+  [
+    'site','technician','contact','subject',
+    'observations','actionsText'
+  ].forEach(x=>$(x).value='');
+
+  $('clientSelect').value='';
+
+  writeChecks([]);
+
+  $('ncList').innerHTML='';
+  photos=[];
+  renderPhotos();
+
+  clearSig('sigTech');
+  clearSig('sigClient');
+
+  $('saveStatus').classList.add('hidden');
+}
+
+function reportData(){
+  return {
+    id:currentId||crypto.randomUUID(),
+    number:$('number').value,
+    date:$('date').value,
+    clientId:$('clientSelect').value,
+    site:$('site').value,
+    technician:$('technician').value,
+    contact:$('contact').value,
+    subject:$('subject').value,
+    checks:readChecks(),
+    observations:$('observations').value,
+    actionsText:$('actionsText').value,
+    nc:readNC(),
+    photos,
+    signTech:sigData('sigTech'),
+    signClient:sigData('sigClient'),
+    updated:new Date().toISOString()
+  };
+}
+
+async function saveReport(){
+  let r=reportData();
+
+  if(!r.clientId){
+    alert('Seleziona un cliente prima di salvare.');
+    return;
+  }
+
+  if(!r.date){
+    alert('Inserisci la data del sopralluogo.');
+    return;
+  }
+
+  let ix=reports.findIndex(x=>x.id===r.id);
+
+  if(ix>=0) reports[ix]=r;
+  else reports.push(r);
+
+  await put('reports',reports);
+
+  currentId=r.id;
+
+  $('saveStatus').textContent=
+    'Rapporto salvato correttamente sul dispositivo.';
+
+  $('saveStatus').classList.remove('hidden');
+}
+
+function loadReport(r){
+  currentId=r.id;
+  tab('new');
+
+  $('formTitle').textContent='Modifica rapporto';
+  $('number').value=r.number;
+  $('date').value=r.date;
+  $('clientSelect').value=r.clientId||'';
+  $('site').value=r.site||'';
+  $('technician').value=r.technician||'';
+  $('contact').value=r.contact||'';
+  $('subject').value=r.subject||'';
+  $('observations').value=r.observations||'';
+  $('actionsText').value=r.actionsText||'';
+
+  writeChecks(r.checks);
+
+  $('ncList').innerHTML='';
+  (r.nc||[]).forEach(addNC);
+
+  photos=r.photos||[];
+  renderPhotos();
+
+  setSig('sigTech',r.signTech);
+  setSig('sigClient',r.signClient);
+}
+
+function clientName(id){
+  return clients.find(c=>c.id===id)?.name||'Cliente non disponibile';
+}
+
+function renderArchive(){
+  let q=$('searchReports').value.toLowerCase();
+
+  $('reportsList').innerHTML='';
+
+  [...reports]
+    .sort((a,b)=>(b.date||'').localeCompare(a.date||''))
+    .filter(r=>
+      (r.number+' '+clientName(r.clientId)+' '+r.date)
+      .toLowerCase().includes(q)
+    )
+    .forEach(r=>{
+      let d=document.createElement('div');
+      d.className='report-row';
+
+      let s=document.createElement('span');
+      s.textContent=
+        `${r.number} · ${clientName(r.clientId)} · ${r.date}`;
+
+      let actions=document.createElement('div');
+
+      let edit=document.createElement('button');
+      edit.textContent='Apri';
+      edit.onclick=()=>loadReport(r);
+
+      let pdf=document.createElement('button');
+      pdf.className='secondary';
+      pdf.textContent='PDF';
+
+      pdf.onclick=()=>{
+        loadReport(r);
+        setTimeout(()=>window.print(),300);
+      };
+
+      let del=document.createElement('button');
+      del.className='danger';
+      del.textContent='Elimina';
+
+      del.onclick=async()=>{
+        if(confirm('Eliminare definitivamente questo rapporto?')){
+          reports=reports.filter(x=>x.id!==r.id);
+          await put('reports',reports);
+          renderArchive();
+        }
+      };
+
+      actions.append(edit,pdf,del);
+      d.append(s,actions);
+      $('reportsList').append(d);
+    });
+}
+
+/* CLIENTI */
+
+async function saveClient(){
+  let name=$('clName').value.trim();
+
+  if(!name){
+    alert('Inserisci la ragione sociale');
+    return;
+  }
+
+  clients.push({
+    id:crypto.randomUUID(),
+    name,
+    vat:$('clVat').value,
+    address:$('clAddress').value,
+    contact:$('clContact').value
+  });
+
+  await put('clients',clients);
+
+  ['clName','clVat','clAddress','clContact']
+    .forEach(x=>$(x).value='');
+
+  renderClients();
+  fillClientSelect();
+}
+
+function renderClients(){
+  $('clientsList').innerHTML='';
+
+  clients.forEach(c=>{
+    let d=document.createElement('div');
+    d.className='report-row';
+
+    let s=document.createElement('span');
+    s.textContent=c.name+' · '+(c.address||'');
+
+    let b=document.createElement('button');
+    b.className='danger';
+    b.textContent='Elimina';
+
+    b.onclick=async()=>{
+      if(confirm('Eliminare il cliente? I rapporti già salvati resteranno in archivio.')){
+        clients=clients.filter(x=>x.id!==c.id);
+        await put('clients',clients);
+        renderClients();
+        fillClientSelect();
+      }
+    };
+
+    d.append(s,b);
+    $('clientsList').append(d);
+  });
+}
+
+function fillClientSelect(){
+  $('clientSelect').innerHTML=
+    '<option value="">Seleziona cliente</option>'+
+    clients.map(c=>
+      `<option value="${c.id}">${esc(c.name)}</option>`
+    ).join('');
+}
+
+function esc(s){
+  return String(s||'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+/* BACKUP E LOGO */
+
+async function backup(){
+  let payload={
+    version:2,
+    created:new Date().toISOString(),
+    clients,
+    reports,
+    logo:await get('logo')
+  };
+
+  let blob=new Blob(
+    [JSON.stringify(payload)],
+    {type:'application/json'}
+  );
+
+  let a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='backup_IGEA_'+dateISO()+'.json';
+  a.click();
+
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+$('restoreInput').addEventListener('change',async e=>{
+  let f=e.target.files[0];
+  if(!f)return;
+
+  try{
+    let p=JSON.parse(await f.text());
+
+    if(!Array.isArray(p.clients)||!Array.isArray(p.reports)){
+      throw Error();
+    }
+
+    if(!confirm(
+      'Il ripristino sostituirà clienti e rapporti presenti su questo dispositivo. Continuare?'
+    ))return;
+
+    clients=p.clients;
+    reports=p.reports;
+
+    await put('clients',clients);
+    await put('reports',reports);
+
+    if(p.logo){
+      await put('logo',p.logo);
+      showLogo(p.logo);
+    }
+
+    fillClientSelect();
+    renderClients();
+
+    $('settingsStatus').textContent='Backup ripristinato.';
+    $('settingsStatus').classList.remove('hidden');
+
+  }catch(err){
+    alert('File di backup non valido.');
+  }
+
+  e.target.value='';
+});
+
+$('logoInput').addEventListener('change',async e=>{
+  let f=e.target.files[0];
+  if(!f)return;
+
+  let reader=new FileReader();
+
+  reader.onload=async()=>{
+    await put('logo',reader.result);
+    showLogo(reader.result);
+
+    $('settingsStatus').textContent='Logo salvato.';
+    $('settingsStatus').classList.remove('hidden');
+  };
+
+  reader.readAsDataURL(f);
+});
+
+function showLogo(data){
+  if(data){
+    $('brandLogo').src=data;
+    $('brandLogo').classList.remove('hidden');
+  }
+}
+
+/* AVVIO */
+
+(async()=>{
+  await openDB();
+
+  clients=await get('clients')||[];
+  reports=await get('reports')||[];
+
+  let logo=await get('logo');
+  showLogo(logo);
+
+  initChecks();
+  bindCanvas('sigTech');
+  bindCanvas('sigClient');
+
+  fillClientSelect();
+  newReport();
+})();
+
+</script>
+</body>
+</html>
